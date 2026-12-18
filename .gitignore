@@ -1,0 +1,5 @@
+webhook-src/theodo-policy-injector
+certs/
+.ctf/state/
+*.kubeconfig
+.DS_Store

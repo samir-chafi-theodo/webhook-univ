@@ -1,0 +1,6 @@
+[tools]
+kind = "0.33.0"
+kubectl = "1.36"
+helm = "3"
+go = "1.22"
+jq = "1.8"

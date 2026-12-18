@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: theodo-policy-injector
+  namespace: webhook-system
+  labels:
+    app: theodo-policy-injector
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: theodo-policy-injector
+  template:
+    metadata:
+      labels:
+        app: theodo-policy-injector
+    spec:
+      containers:
+        - name: webhook
+          image: theodo-policy-injector:dev
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: https
+              containerPort: 8443
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: https
+              scheme: HTTPS
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: https
+              scheme: HTTPS
+            periodSeconds: 10
+          volumeMounts:
+            - name: tls
+              mountPath: /tls
+              readOnly: true
+      volumes:
+        - name: tls
+          secret:
+            secretName: theodo-policy-injector-tls

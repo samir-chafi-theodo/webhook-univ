@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: theodo-policy-injector
+  namespace: webhook-system
+spec:
+  selector:
+    app: theodo-policy-injector
+  ports:
+    - name: https
+      port: 443
+      targetPort: 8443
